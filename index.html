@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Syllabus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --black:#111110;
+  --white:#ffffff;
+  --off-white:#f7f6f3;
+  --gray-light:#eeede9;
+  --gray-mid:#b8b7b2;
+  --gray-text:#737370;
+  --border:rgba(17,17,16,0.09);
+  --orange:#ff5c1a;
+}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--black);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 6%;height:60px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);border-bottom:0.5px solid var(--border)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:400;color:var(--black);text-decoration:none;letter-spacing:-0.01em}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{font-size:14px;font-weight:400;color:var(--gray-text);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:var(--black)}
+.nav-cta{background:var(--black)!important;color:var(--white)!important;padding:8px 18px;border-radius:100px;font-size:13px!important;font-weight:500!important}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.nav-toggle span{display:block;width:22px;height:1.5px;background:var(--black);transition:all 0.3s}
+.mobile-menu{display:none;position:fixed;top:60px;left:0;right:0;background:var(--white);border-bottom:0.5px solid var(--border);padding:20px 6%;z-index:99;flex-direction:column;gap:0}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:15px;color:var(--gray-text);text-decoration:none;padding:14px 0;border-bottom:0.5px solid var(--border);font-weight:400}
+.mobile-menu a:last-child{border-bottom:none;margin-top:8px;background:var(--black);color:var(--white)!important;text-align:center;border-radius:100px;padding:12px}
+
+/* HERO */
+.hero{padding:100px 6% 80px;border-bottom:0.5px solid var(--border);margin-top:60px}
+.hero-label{font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray-mid);margin-bottom:28px}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(40px,6vw,84px);font-weight:400;line-height:1.04;letter-spacing:-0.03em;color:var(--black);max-width:820px;margin-bottom:28px}
+.hero-h1 em{font-style:italic;color:var(--gray-text)}
+.hero-sub{font-size:17px;font-weight:300;color:var(--gray-text);max-width:500px;line-height:1.75;margin-bottom:44px}
+.hero-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.btn-black{background:var(--black);color:var(--white);padding:13px 28px;border-radius:100px;font-size:14px;font-weight:500;text-decoration:none;transition:opacity 0.2s;white-space:nowrap}
+.btn-black:hover{opacity:0.8}
+.btn-text{color:var(--gray-text);font-size:14px;text-decoration:none;display:flex;align-items:center;gap:6px;transition:color 0.2s}
+.btn-text:hover{color:var(--black)}
+.hero-stats{display:flex;gap:40px;margin-top:64px;padding-top:48px;border-top:0.5px solid var(--border);flex-wrap:wrap}
+.hero-stat-num{font-family:'Playfair Display',serif;font-size:34px;font-weight:400;color:var(--black);letter-spacing:-0.02em;line-height:1}
+.hero-stat-label{font-size:13px;color:var(--gray-text);font-weight:300;margin-top:4px}
+
+/* SECTIONS */
+section{padding:80px 6%}
+.section-eyebrow{font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray-mid);margin-bottom:18px}
+
+/* SERVICES */
+.what{background:var(--white);border-bottom:0.5px solid var(--border)}
+.what-top{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:64px}
+.what-h2{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,50px);font-weight:400;letter-spacing:-0.02em;line-height:1.1}
+.what-desc{font-size:15px;color:var(--gray-text);line-height:1.85;font-weight:300}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:0.5px solid var(--border);border-left:0.5px solid var(--border)}
+.svc{padding:32px 28px;border-right:0.5px solid var(--border);border-bottom:0.5px solid var(--border);transition:background 0.2s}
+.svc:hover{background:var(--off-white)}
+.svc-num{font-size:11px;color:var(--gray-mid);letter-spacing:0.08em;margin-bottom:20px;display:block}
+.svc-h3{font-family:'Playfair Display',serif;font-size:19px;font-weight:400;margin-bottom:10px}
+.svc-p{font-size:13px;color:var(--gray-text);line-height:1.8;font-weight:300}
+
+/* HOW */
+.how{background:var(--off-white);border-bottom:0.5px solid var(--border)}
+.how-h2{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,50px);font-weight:400;letter-spacing:-0.02em;line-height:1.1;margin-bottom:56px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:0.5px solid var(--border)}
+.step{padding:36px 28px 0 0}
+.step-num{font-family:'Playfair Display',serif;font-size:36px;font-weight:400;color:var(--gray-light);line-height:1;margin-bottom:16px}
+.step-h3{font-size:15px;font-weight:500;margin-bottom:8px;color:var(--black)}
+.step-p{font-size:13px;color:var(--gray-text);line-height:1.8;font-weight:300}
+
+/* PLANS */
+.plans{background:var(--white);border-bottom:0.5px solid var(--border)}
+.plans-top{display:flex;justify-content:space-between;align-items:end;margin-bottom:52px;gap:24px;flex-wrap:wrap}
+.plans-h2{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,50px);font-weight:400;letter-spacing:-0.02em;line-height:1.1}
+.plans-note{font-size:14px;color:var(--gray-text);font-weight:300;max-width:260px;line-height:1.6}
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:0.5px solid var(--border)}
+.plan{background:var(--white);padding:40px 36px;border-right:0.5px solid var(--border)}
+.plan:last-child{border-right:none}
+.plan.featured{background:var(--orange)}
+.plan-label{font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray-mid);margin-bottom:20px}
+.plan.featured .plan-label{color:rgba(255,255,255,0.6)}
+.plan-price{font-family:'Playfair Display',serif;font-size:44px;font-weight:400;letter-spacing:-0.04em;color:var(--black);line-height:1;margin-bottom:4px}
+.plan.featured .plan-price{color:var(--white)}
+.plan-cycle{font-size:13px;color:var(--gray-text);font-weight:300;margin-bottom:32px}
+.plan.featured .plan-cycle{color:rgba(255,255,255,0.55)}
+.plan-line{height:0.5px;background:var(--border);margin-bottom:28px}
+.plan.featured .plan-line{background:rgba(255,255,255,0.2)}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:36px}
+.plan-features li{font-size:13px;color:var(--gray-text);font-weight:300;padding-left:14px;position:relative}
+.plan.featured .plan-features li{color:rgba(255,255,255,0.75)}
+.plan-features li::before{content:'—';position:absolute;left:0;color:var(--gray-mid)}
+.plan.featured .plan-features li::before{color:rgba(255,255,255,0.35)}
+.plan-btn{display:block;text-align:center;padding:12px;border-radius:100px;font-size:13px;font-weight:500;text-decoration:none;border:0.5px solid var(--black);color:var(--black);transition:all 0.2s}
+.plan-btn:hover{background:var(--black);color:var(--white)}
+.plan.featured .plan-btn{background:var(--white);color:var(--orange);border-color:var(--white)}
+.plan.featured .plan-btn:hover{opacity:0.9}
+
+/* ABOUT */
+.about{background:var(--white);border-bottom:0.5px solid var(--border)}
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.about-h2{font-family:'Playfair Display',serif;font-size:clamp(26px,3vw,44px);font-weight:400;letter-spacing:-0.02em;line-height:1.15;margin-bottom:24px}
+.about-p{font-size:15px;color:var(--gray-text);line-height:1.9;font-weight:300;margin-bottom:16px}
+.about-pull{font-size:17px;font-weight:400;color:var(--black);line-height:1.6;border-left:1.5px solid var(--black);padding-left:20px;margin:28px 0}
+.about-right{padding-top:8px}
+.about-fact{padding:24px 0;border-bottom:0.5px solid var(--border)}
+.about-fact:first-child{border-top:0.5px solid var(--border)}
+.about-fact-num{font-family:'Playfair Display',serif;font-size:40px;font-weight:400;color:var(--black);letter-spacing:-0.03em;line-height:1;margin-bottom:4px}
+.about-fact-label{font-size:13px;color:var(--gray-text);font-weight:300}
+
+/* CTA */
+.cta-section{background:var(--off-white);text-align:center;padding:100px 6%}
+.cta-h2{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,68px);font-weight:400;letter-spacing:-0.03em;line-height:1.05;margin-bottom:20px}
+.cta-h2 em{font-style:italic}
+.cta-sub{font-size:16px;color:var(--gray-text);font-weight:300;margin-bottom:44px;max-width:420px;margin-left:auto;margin-right:auto;line-height:1.75}
+.cta-btns{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.btn-outline{color:var(--gray-text);font-size:14px;text-decoration:none;padding:12px 24px;border-radius:100px;border:0.5px solid var(--gray-mid);transition:all 0.2s;white-space:nowrap}
+.btn-outline:hover{border-color:var(--black);color:var(--black)}
+
+/* FOOTER */
+footer{background:var(--white);padding:52px 6% 36px;border-top:0.5px solid var(--border)}
+.footer-top{display:flex;justify-content:space-between;align-items:start;margin-bottom:48px;gap:40px;flex-wrap:wrap}
+.footer-logo{font-family:'Playfair Display',serif;font-size:18px;color:var(--black);font-weight:400}
+.footer-tagline{font-size:12px;color:var(--gray-mid);margin-top:4px;font-weight:300}
+.footer-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.footer-col h4{font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray-mid);margin-bottom:14px}
+.footer-col a{display:block;font-size:13px;color:var(--gray-text);text-decoration:none;margin-bottom:9px;font-weight:300;transition:color 0.2s}
+.footer-col a:hover{color:var(--black)}
+.footer-bottom{border-top:0.5px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.footer-bottom p,.footer-bottom a{font-size:12px;color:var(--gray-mid);text-decoration:none}
+.footer-bottom a:hover{color:var(--black)}
+
+/* ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .what-top{grid-template-columns:1fr;gap:24px}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .step{padding:28px 20px 0 0}
+  .about-inner{grid-template-columns:1fr;gap:48px}
+  .plans-grid{grid-template-columns:1fr;border:0.5px solid var(--border)}
+  .plan{border-right:none;border-bottom:0.5px solid var(--border)}
+  .plan:last-child{border-bottom:none}
+  .footer-cols{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:640px){
+  nav{padding:0 5%}
+  .nav-links{display:none}
+  .nav-toggle{display:flex}
+  .hero{padding:88px 5% 64px}
+  section{padding:64px 5%}
+  .cta-section{padding:80px 5%}
+  footer{padding:48px 5% 32px}
+  .hero-stats{gap:28px}
+  .hero-stat-num{font-size:28px}
+  .services-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:0}
+  .step{padding:24px 0;border-bottom:0.5px solid var(--border)}
+  .step:last-child{border-bottom:none}
+  .plans-top{flex-direction:column;align-items:start}
+  .plans-note{text-align:left;max-width:100%}
+  .footer-top{flex-direction:column;gap:24px}
+  .footer-cols{grid-template-columns:repeat(2,1fr);gap:24px}
+  .plan{padding:32px 24px}
+  .plan-price{font-size:38px}
+  .about-pull{font-size:15px}
+}
+
+@media(max-width:400px){
+  .footer-cols{grid-template-columns:1fr}
+  .hero-h1{font-size:36px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Syllabus</a>
+  <ul class="nav-links">
+    <li><a href="#what">Services</a></li>
+    <li><a href="#how">Process</a></li>
+    <li><a href="#plans">Pricing</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#cta" class="nav-cta">Get started</a></li>
+  </ul>
+  <div class="nav-toggle" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#what" onclick="closeMenu()">Services</a>
+  <a href="#how" onclick="closeMenu()">Process</a>
+  <a href="#plans" onclick="closeMenu()">Pricing</a>
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#cta" onclick="closeMenu()">Get started</a>
+</div>
+
+<div class="hero">
+  <p class="hero-label">Custom AI Agents — B2B & B2C</p>
+  <h1 class="hero-h1">Your agent.<br><em>Built around you.</em></h1>
+  <p class="hero-sub">Syllabus designs and deploys tailor-made AI agents — engineered around your exact goals, operations, and ambitions. Buy it or rent it monthly.</p>
+  <div class="hero-actions">
+    <a href="#cta" class="btn-black">Start your agent</a>
+    <a href="#how" class="btn-text">How it works →</a>
+  </div>
+  <div class="hero-stats">
+    <div><div class="hero-stat-num">24/7</div><div class="hero-stat-label">Always operating</div></div>
+    <div><div class="hero-stat-num">100%</div><div class="hero-stat-label">Custom-built per client</div></div>
+    <div><div class="hero-stat-num">0</div><div class="hero-stat-label">Off-the-shelf templates</div></div>
+  </div>
+</div>
+
+<section class="what" id="what">
+  <div class="what-top fade-up">
+    <div>
+      <div class="section-eyebrow">What we do</div>
+      <h2 class="what-h2">Agents built around your world, not ours.</h2>
+    </div>
+    <p class="what-desc">We don't sell pre-packaged bots. We listen to your goals, map your operations, and engineer an AI agent that works exactly the way you need — for your business or for you personally.</p>
+  </div>
+  <div class="services-grid fade-up">
+    <div class="svc"><span class="svc-num">01</span><h3 class="svc-h3">Customer Service</h3><p class="svc-p">Agents trained on your voice and products — handling inquiries and resolving issues around the clock, to your exact standards.</p></div>
+    <div class="svc"><span class="svc-num">02</span><h3 class="svc-h3">Sales & Growth</h3><p class="svc-p">From lead qualification to follow-ups and closing — agents that never miss a prospect and adapt to your specific pipeline.</p></div>
+    <div class="svc"><span class="svc-num">03</span><h3 class="svc-h3">Operations & Scheduling</h3><p class="svc-p">Coordinate workflows, manage calendars, assign tasks and keep operations moving — without manual intervention.</p></div>
+    <div class="svc"><span class="svc-num">04</span><h3 class="svc-h3">Data & Analysis</h3><p class="svc-p">Agents that monitor and surface insights from your data in real time — so decisions are faster and more confident.</p></div>
+    <div class="svc"><span class="svc-num">05</span><h3 class="svc-h3">Custom Workflows</h3><p class="svc-p">Fully bespoke agents for processes unique to your industry, team, or product — built after deep analysis of your exact needs.</p></div>
+    <div class="svc"><span class="svc-num">06</span><h3 class="svc-h3">Personal AI Systems</h3><p class="svc-p">Not just for businesses. We build personal agents for individuals — managing goals, research, and decisions with intelligence built around you.</p></div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="section-eyebrow fade-up">How it works</div>
+  <h2 class="how-h2 fade-up">From your vision to a live agent.</h2>
+  <div class="steps fade-up">
+    <div class="step"><div class="step-num">01</div><h3 class="step-h3">Discovery</h3><p class="step-p">We sit with you — deeply. We map your goals, pain points, and what's truly possible with AI in your context.</p></div>
+    <div class="step"><div class="step-num">02</div><h3 class="step-h3">Architecture</h3><p class="step-p">Our team designs your agent system — behaviour, logic, integrations, escalation paths — tailored to your world.</p></div>
+    <div class="step"><div class="step-num">03</div><h3 class="step-h3">Build & Refine</h3><p class="step-p">We build, test, and refine with you. No black boxes — full transparency and iteration throughout.</p></div>
+    <div class="step"><div class="step-num">04</div><h3 class="step-h3">Deploy & Own</h3><p class="step-p">Launch your agent. Buy it outright or subscribe monthly. We stay available to evolve it as you grow.</p></div>
+  </div>
+</section>
+
+<section class="plans" id="plans">
+  <div class="plans-top fade-up">
+    <div>
+      <div class="section-eyebrow">Pricing</div>
+      <h2 class="plans-h2">Own it or rent it.<br>Your choice.</h2>
+    </div>
+    <p class="plans-note">Flexible models for businesses and individuals — no lock-in, no surprises.</p>
+  </div>
+  <div class="plans-grid fade-up">
+    <div class="plan">
+      <div class="plan-label">Rental — Monthly</div>
+      <div class="plan-price">$4,680</div>
+      <div class="plan-cycle">per month, starting from</div>
+      <div class="plan-line"></div>
+      <ul class="plan-features">
+        <li>1 custom-built agent</li>
+        <li>Discovery & design session</li>
+        <li>Monthly updates included</li>
+        <li>Email & chat support</li>
+      </ul>
+      <a href="#cta" class="plan-btn">Get started</a>
+    </div>
+    <div class="plan featured">
+      <div class="plan-label">Most popular — Rental</div>
+      <div class="plan-price">$5,880</div>
+      <div class="plan-cycle">per month — multi-agent</div>
+      <div class="plan-line"></div>
+      <ul class="plan-features">
+        <li>Up to 5 custom agents</li>
+        <li>Full system architecture</li>
+        <li>API & CRM integrations</li>
+        <li>Priority support & revisions</li>
+        <li>Monthly performance report</li>
+      </ul>
+      <a href="#cta" class="plan-btn">Get started</a>
+    </div>
+    <div class="plan">
+      <div class="plan-label">Own It — One time</div>
+      <div class="plan-price">$26,800</div>
+      <div class="plan-cycle">starting from, full ownership</div>
+      <div class="plan-line"></div>
+      <ul class="plan-features">
+        <li>Complete ownership of your agents</li>
+        <li>Full source code & codebase</li>
+        <li>Unlimited scale & customization</li>
+        <li>6-month support included</li>
+      </ul>
+      <a href="#cta" class="plan-btn">Talk to us</a>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-inner fade-up">
+    <div>
+      <div class="section-eyebrow">About Syllabus</div>
+      <h2 class="about-h2">We don't sell software. We build intelligence.</h2>
+      <p class="about-p">Syllabus was born from a simple conviction: AI agents should be designed around people, not the other way around. Every business and every individual has a unique set of goals. Generic tools leave those gaps unfilled.</p>
+      <div class="about-pull">We start by understanding your world — then we build an agent that lives in it.</div>
+      <p class="about-p">Our team of AI engineers and strategists takes a bespoke, consultative approach. We analyze your operations, your ambitions, your constraints — and deliver an agent system that works exactly as imagined.</p>
+    </div>
+    <div class="about-right">
+      <div class="about-fact"><div class="about-fact-num">24/7</div><div class="about-fact-label">Continuous, uninterrupted operation</div></div>
+      <div class="about-fact"><div class="about-fact-num">10×</div><div class="about-fact-label">Faster task completion on average</div></div>
+      <div class="about-fact"><div class="about-fact-num">100%</div><div class="about-fact-label">Bespoke — no templates, ever</div></div>
+      <div class="about-fact"><div class="about-fact-num">B2B + B2C</div><div class="about-fact-label">Built for businesses and individuals</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="cta">
+  <div class="section-eyebrow" style="justify-content:center;display:flex">Get started</div>
+  <h2 class="cta-h2">Ready to build your<br><em>first agent?</em></h2>
+  <p class="cta-sub">Tell us your goals. We'll design, build, and deploy an AI agent engineered entirely around you.</p>
+  <div class="cta-btns">
+    <a href="mailto:hello@syllabus.ai" class="btn-black">Schedule a discovery call</a>
+    <a href="#plans" class="btn-outline">View pricing</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">Syllabus</div>
+      <div class="footer-tagline">Custom AI Agents for Business & Life</div>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col"><h4>Services</h4><a href="#">Customer Service</a><a href="#">Sales Agents</a><a href="#">Operations</a><a href="#">Data & Analysis</a><a href="#">Personal Agents</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="#">About</a><a href="#">Process</a><a href="#">Pricing</a><a href="#">Contact</a></div>
+      <div class="footer-col"><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Syllabus. All rights reserved.</p>
+    <a href="mailto:hello@syllabus.ai">hello@syllabus.ai</a>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible') });
+},{threshold:0.06});
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
